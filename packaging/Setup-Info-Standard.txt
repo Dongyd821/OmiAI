@@ -1,0 +1,8 @@
+Omi AI Robot - English Standard Edition
+
+Requires Windows 10/11 x64 and .NET Framework 4.8.
+Includes the English desktop app, image customization, AI chat, task display and Windows voices. English dictation requires a Windows English recognizer; AI chat requires your own service configuration.
+
+Does NOT bundle Python, Qwen model weights, reference audio or reference-voice caches. Follow the repository guide to configure optional local reference voice separately. This edition uses Windows voices by default.
+
+Installs for the current user. No automatic startup. Exit Omi before upgrading. Uninstall preserves user settings and custom images.

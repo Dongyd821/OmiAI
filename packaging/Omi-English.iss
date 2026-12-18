@@ -1,4 +1,11 @@
-﻿#define AppVersion "1.2.0"
+﻿#ifndef AppVersion
+#define AppVersion "1.2.1"
+#endif
+#ifdef StandardEdition
+#define LaunchArgs "--windows-voice"
+#else
+#define LaunchArgs "--reference-voice"
+#endif
 #define Root SourcePath + "..\"
 [Setup]
 AppId={{73F53537-2043-4C28-AB61-7AB17217C633}
@@ -13,7 +20,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 OutputDir={#Root}dist
-OutputBaseFilename=OmiAI-Setup-1.2.0-English-win-x64
+OutputBaseFilename=OmiAI-Setup-{#AppVersion}-English-win-x64
 SetupIconFile={#Root}assets\omi.ico
 UninstallDisplayIcon={app}\DesktopPet.exe
 Compression=lzma2/fast
@@ -25,7 +32,11 @@ CloseApplications=yes
 RestartApplications=no
 AppMutex=Local\XiaoBanDesktopPet
 SetupLogging=yes
+#ifdef StandardEdition
+InfoBeforeFile={#SourcePath}Setup-Info-Standard.txt
+#else
 InfoBeforeFile={#SourcePath}Setup-Info-English.txt
+#endif
 UninstallDisplayName=Omi AI Robot
 
 [Languages]
@@ -37,13 +48,13 @@ Name: "desktopicon"; Description: "Create a desktop shortcut"; Flags: checkedonc
 [Files]
 Source: "{#SourcePath}stage\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 [Icons]
-Name: "{userdesktop}\Omi AI Robot"; Filename: "{app}\DesktopPet.exe"; Parameters: "--reference-voice"; WorkingDir: "{app}"; Tasks: desktopicon
-Name: "{group}\Omi AI Robot"; Filename: "{app}\DesktopPet.exe"; Parameters: "--reference-voice"; WorkingDir: "{app}"
+Name: "{userdesktop}\Omi AI Robot"; Filename: "{app}\DesktopPet.exe"; Parameters: "{#LaunchArgs}"; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{group}\Omi AI Robot"; Filename: "{app}\DesktopPet.exe"; Parameters: "{#LaunchArgs}"; WorkingDir: "{app}"
 Name: "{group}\User Guide"; Filename: "{app}\Docs\User-Guide-English.md"
 Name: "{group}\Uninstall Omi AI Robot"; Filename: "{uninstallexe}"
 
 [Run]
-Filename: "{app}\DesktopPet.exe"; Parameters: "--reference-voice"; Description: "Launch Omi AI Robot"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\DesktopPet.exe"; Parameters: "{#LaunchArgs}"; Description: "Launch Omi AI Robot"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}\local-voice\generated"

@@ -166,6 +166,7 @@ public partial class PetApp : Application {
         if(!first) { MessageBox.Show("Omi is already running. Find it in the system tray.","Omi"); return; }
         if(Array.IndexOf(args,"--child-voice")>=0) {var cfg=Config.Load();cfg.LocalReferenceVoice=false;cfg.ChildVoice=true;cfg.VoiceEnabled=true;cfg.VoiceName="Microsoft Huihui Desktop";cfg.VoiceRate=0;cfg.Save();}
         if(Array.IndexOf(args,"--reference-voice")>=0) {var cfg=Config.Load();cfg.LocalReferenceVoice=true;cfg.ChildVoice=false;cfg.VoiceEnabled=true;cfg.Save();}
+        if(Array.IndexOf(args,"--windows-voice")>=0) {var cfg=Config.Load();if(cfg.LocalReferenceVoice) {cfg.LocalReferenceVoice=false;cfg.Save();}}
         var app=new PetApp(); app.ShutdownMode=ShutdownMode.OnExplicitShutdown;
         app.Run(); GC.KeepAlive(mutex);
     }

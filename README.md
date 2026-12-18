@@ -1,3 +1,7 @@
+[Download Windows Installer](https://github.com/Dongyd821/OmiAI/releases/latest) | [Build Status](https://github.com/Dongyd821/OmiAI/actions)
+
+GitHub Releases provide the **Standard Edition** with Windows voices. Python and the optional Qwen reference-voice resources require separate setup. See [release notes](docs/RELEASE-NOTES.md).
+
 # Omi AI Robot — English Edition
 
 Windows desktop companion with a 2.5D character, image-based appearance customization, AI chat, speech input, Windows text-to-speech, local reference-voice synthesis and Codex desktop task progress display.

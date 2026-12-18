@@ -1,0 +1,55 @@
+name: Build and publish Windows installer
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Determine version
+        shell: pwsh
+        run: |
+          $version = '1.2.1'
+          if ('${{ github.ref_type }}' -eq 'tag') { $version = '${{ github.ref_name }}'.TrimStart('v') }
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid version tag' }
+          "OMI_VERSION=$version" >> $env:GITHUB_ENV
+      - name: Build installer
+        shell: pwsh
+        run: ./packaging/build-standard.ps1 -Version $env:OMI_VERSION
+      - name: Verify installed application
+        shell: pwsh
+        run: |
+          $setup = (Get-ChildItem dist/*Setup*.exe).FullName
+          $target = Join-Path $env:RUNNER_TEMP 'OmiInstallTest'
+          $p = Start-Process $setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/NOICONS','/TASKS=',('/DIR="'+$target+'"') -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw 'Installation failed' }
+          foreach ($check in @('--self-test','--appearance-test','--ui-smoke')) {
+            $p = Start-Process "$target/DesktopPet.exe" -ArgumentList $check -PassThru -Wait
+            if ($p.ExitCode -ne 0) { Get-Content "$target/*test.txt"; throw "Failed: $check" }
+          }
+          New-Item -ItemType Directory -Force test-results | Out-Null
+          Copy-Item "$target/*test.txt","$target/ui-smoke.txt" test-results
+          $p = Start-Process "$target/unins000.exe" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -PassThru -Wait
+          if ($p.ExitCode -ne 0 -or (Test-Path "$target/DesktopPet.exe")) { throw 'Uninstall failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OmiAI-Windows-${{ env.OMI_VERSION }}
+          path: |
+            dist/*
+            test-results/*
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create '${{ github.ref_name }}' dist/* --verify-tag --title "Omi AI Robot $env:OMI_VERSION - English" --notes-file docs/RELEASE-NOTES.md
