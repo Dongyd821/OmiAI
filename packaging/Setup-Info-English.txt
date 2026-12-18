@@ -1,0 +1,16 @@
+﻿Omi AI Robot 1.2.0 - Windows x64 Full Offline Voice Edition
+
+Supports Windows 10 and Windows 11 (64-bit). Microsoft .NET Framework 4.8 is required.
+Includes a standalone Python runtime, the local reference-voice model and cached interaction audio. No separate Python installation or model download is required.
+16 GB RAM is recommended; 32 GB is preferred for local voice generation. Allow at least 6 GB of free disk space.
+
+Exit Omi before installing. Setup installs for the current user without administrator privileges.
+Desktop and Start menu shortcuts and an uninstaller are provided. Automatic startup is not enabled.
+
+This edition includes English application windows, menus, settings, interaction text and cached interaction speech. Chat replies default to English; user content and desktop conversation logs retain their original language. English dictation uses an installed Windows English recognizer.
+The current fairy appearance is embedded as the default. To change it, right-click the character and choose the image selection option, preview a PNG/JPG/BMP/GIF image and save. Transparent PNG is recommended; ordinary photos retain their background. Restore Default returns to the bundled fairy appearance.
+
+AI chat requires your own compatible service configuration. Task synchronization requires a locally installed Codex client and a selected conversation log. No personal API keys, settings or conversation logs are included.
+Local reference-voice generation uses the CPU and may take time. Fixed interaction lines are cached. Audio remains on the local computer.
+
+Uninstall preserves user settings and custom images in %LOCALAPPDATA%\XiaoBanPet.
