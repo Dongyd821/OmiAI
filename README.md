@@ -1,5 +1,7 @@
 [Download Windows Installer](https://github.com/Dongyd821/OmiAI/releases/latest) | [Build Status](https://github.com/Dongyd821/OmiAI/actions)
 
+<img width="500" height="664" alt="微信图片_20261217114613_35_3" src="https://github.com/user-attachments/assets/332640fc-c5ac-4a33-8b1d-562269184c6c" />
+
 GitHub Releases provide the **Standard Edition** with Windows voices. Python and the optional Qwen reference-voice resources require separate setup. See [release notes](docs/RELEASE-NOTES.md).
 
 # Omi AI Robot — English Edition
